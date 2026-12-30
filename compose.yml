@@ -1,6 +1,6 @@
 ---
 
-service:
+services:
   db_service:
     image: soujanya97/python:auth-image
     deploy:
