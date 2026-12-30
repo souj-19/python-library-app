@@ -18,6 +18,8 @@ services:
       - "5001:5001"
     networks:
       - mynetwork
+    depends_on:
+      - db_service  
 
   book_service:
     image: soujanya97/python:book-image
@@ -26,7 +28,9 @@ services:
     ports:
       - "5002:5002"
     networks:
-      - mynetwork  
+      - mynetwork
+    depends_on:
+      - db_service  
 
   borrow_service:
     image: soujanya97/python:borrow-image
@@ -35,7 +39,9 @@ services:
     ports:
       - "5003:5003"
     networks:
-      - mynetwork  
+      - mynetwork
+    depends_on:
+      - db_service  
 
   frontend_service:
     image: soujanya97/python:app
@@ -44,7 +50,11 @@ services:
     ports:
       - "5000:5000"
     networks:
-      - mynetwork  
+      - mynetwork
+    depends_on:
+      - auth_service
+      - book_service
+      - borrow_service  
 
 networks:
   mynetwork:
