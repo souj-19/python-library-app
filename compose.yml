@@ -1,7 +1,7 @@
 ---
 
 services:
-  db_service:
+  db:
     image: soujanya97/python:database-image
     deploy:
       replicas: 2
@@ -43,7 +43,7 @@ services:
     depends_on:
       - db_service  
 
-  frontend_service:
+  frontend:
     image: soujanya97/python:app
     deploy:
       replicas: 2
