@@ -13,7 +13,7 @@ services:
   auth_service:
     image: soujanya97/python:auth-image
     deploy:
-      replicas 2
+      replicas: 2
     ports:
       - "5001:5001"
     networks:
@@ -22,7 +22,7 @@ services:
   book_service:
     image: soujanya97/python:book-image
     deploy:
-      replicas 2
+      replicas: 2
     ports:
       - "5002:5002"
     networks:
@@ -31,7 +31,7 @@ services:
   borrow_service:
     image: soujanya97/python:borrow-image
     deploy:
-      replicas 2
+      replicas: 2
     ports:
       - "5003:5003"
     networks:
@@ -40,7 +40,7 @@ services:
   frontend_service:
     image: soujanya97/python:app
     deploy:
-      replicas 2
+      replicas: 2
     ports:
       - "5000:5000"
     networks:
