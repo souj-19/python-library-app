@@ -1,0 +1,51 @@
+---
+
+service:
+  db_service:
+    image: soujanya97/python:auth-image
+    deploy:
+      replicas 2
+    ports:
+      - "3306:3306"
+    networks:
+      - mynetwork  
+
+  auth_service:
+    image: soujanya97/python:auth-image
+    deploy:
+      replicas 2
+    ports:
+      - "5001:5001"
+    networks:
+      - mynetwork
+
+  book_service:
+    image: soujanya97/python:auth-image
+    deploy:
+      replicas 2
+    ports:
+      - "5002:5002"
+    networks:
+      - mynetwork  
+
+  borrow_service:
+    image: soujanya97/python:auth-image
+    deploy:
+      replicas 2
+    ports:
+      - "5003:5003"
+    networks:
+      - mynetwork  
+
+  frontend_service:
+    image: soujanya97/python:auth-image
+    deploy:
+      replicas 2
+    ports:
+      - "5000:5000"
+    networks:
+      - mynetwork  
+
+networks:
+  mynetwork:
+    driver: overlay
