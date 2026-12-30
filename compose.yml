@@ -2,9 +2,9 @@
 
 services:
   db_service:
-    image: soujanya97/python:auth-image
+    image: soujanya97/python:database-image
     deploy:
-      replicas 2
+      replicas: 2
     ports:
       - "3306:3306"
     networks:
@@ -20,7 +20,7 @@ services:
       - mynetwork
 
   book_service:
-    image: soujanya97/python:auth-image
+    image: soujanya97/python:book-image
     deploy:
       replicas 2
     ports:
@@ -29,7 +29,7 @@ services:
       - mynetwork  
 
   borrow_service:
-    image: soujanya97/python:auth-image
+    image: soujanya97/python:borrow-image
     deploy:
       replicas 2
     ports:
@@ -38,7 +38,7 @@ services:
       - mynetwork  
 
   frontend_service:
-    image: soujanya97/python:auth-image
+    image: soujanya97/python:app
     deploy:
       replicas 2
     ports:
